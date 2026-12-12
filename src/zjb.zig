@@ -66,12 +66,12 @@ pub fn exportFn(comptime name: []const u8, comptime f: anytype) void {
 fn exposeFnSig(comptime f: anytype) []const u8 {
     comptime var sig: []const u8 = "";
     const type_info = @typeInfo(@typeInfo(@TypeOf(f)).pointer.child).@"fn";
+    validateToJavascriptReturnType(type_info.return_type orelse void);
     inline for (type_info.param_types) |param_type| {
         const T = param_type orelse @compileError("zjb exported functions need specified types.");
         validateFromJavascriptArgumentType(T);
         sig = sig ++ comptime argShortTypeName(T);
     }
-    validateToJavascriptReturnType(type_info.return_type orelse void);
     return sig ++ "_" ++ comptime retShortTypeName(type_info.return_type orelse void);
 }
 

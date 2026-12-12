@@ -12,6 +12,7 @@ pub fn build(b: *std.Build) void {
         },
     });
     const optimize = b.standardOptimizeOption(.{});
+    const zjb = b.dependency("javascript_bridge", .{});
 
     const example = b.addExecutable(.{
         .name = "example",
@@ -25,7 +26,6 @@ pub fn build(b: *std.Build) void {
     example.rdynamic = true;
 
     const js_basename = "zjb_extract.js";
-    const zjb = b.dependency("javascript_bridge", .{});
     const extract_example_out = javascript_bridge.bindgen(b, .{
         .basename = js_basename,
         .wasm = example.getEmittedBin(),

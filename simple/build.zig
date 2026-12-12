@@ -6,6 +6,7 @@ const LazyPath = std.Build.LazyPath;
 
 pub fn build(b: *std.Build) void {
     const optimize = b.standardOptimizeOption(.{});
+    const zjb = b.dependency("javascript_bridge", .{});
 
     const simple = b.addExecutable(.{
         .name = "simple",
@@ -19,7 +20,6 @@ pub fn build(b: *std.Build) void {
     simple.rdynamic = true;
 
     const js_basename = "zjb_extract.js";
-    const zjb = b.dependency("javascript_bridge", .{});
     const extract_simple_out = javascript_bridge.bindgen(b, .{
         .basename = js_basename,
         .wasm = simple.getEmittedBin(),
